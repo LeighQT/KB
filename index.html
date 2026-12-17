@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CL Voice Knowledge Base | Acrisure × Cognizant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>CL Voice Knowledge Base</h1>
+      <p>Acrisure × Cognizant | Process & Rules</p>
+    </div>
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Search processes..." />
+    </div>
+    <nav id="nav">
+      <div class="nav-group">Core Processes</div>
+      <a href="#overview" class="active">Overview & Roles</a>
+      <a href="#auth">Caller Authentication</a>
+      <a href="#servicing">Servicing Responsibility</a>
+      <a href="#routing">Call Routing (Signature)</a>
+      <a href="#cancellations">Cancellations</a>
+      <a href="#payments">Payments & Reinstatement</a>
+      <a href="#claims">Claims / FNOL</a>
+      <a href="#transfer-rules">Quick Transfer Rules</a>
+
+      <div class="nav-group">Reference</div>
+      <a href="#activity-codes">EPIC Activity Codes</a>
+      <a href="#emails">Key Email Addresses</a>
+      <a href="#regional-queues">Regional Queues & Map</a>
+      <a href="#scripts">Special Scripts</a>
+      <a href="#compliance">Compliance Rules</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <h2>Overview & Roles</h2>
+      <p class="section-desc">Standardized processes for Commercial Lines Voice team. Includes authentication, servicing determination, cancellations, payments, claims, and Signature client routing.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none;padding:0">Who Uses These Procedures</h3>
+        <dl class="roles" style="margin-top:1rem">
+          <dt>Global Partner Associate (GPA)</dt>
+          <dd>Initial intake, account & caller verification, determine servicing responsibility, create/document EPIC activities, route or escalate to P&C Servicer 1 / AM or Carrier Service Center.</dd>
+          <dt>Policy Servicer 1 / Account Manager (AM)</dt>
+          <dd>Review & process escalated activities, carrier communication, documentation, reinstatement efforts, final policy disposition. Handles Signature accounts and licensed-agent requests.</dd>
+          <dt>Carrier Representative</dt>
+          <dd>Direct Bill payments, carrier billing/policy status, reinstatement eligibility, claim processing for carrier-serviced policies.</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        <strong>Key Principle:</strong> Always confirm servicing responsibility at the <em>policy level</em>. Do not assume all policies under an account share the same servicing responsibility (split-servicing accounts are common).
+      </div>
+    </section>
+
+    <!-- AUTHENTICATION -->
+    <section id="auth">
+      <h2>Caller Authentication <span class="badge">Required</span></h2>
+      <p class="section-desc">Mandatory before disclosing any policy or account information.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Process</h3>
+        <ol class="process-steps">
+          <li>Locate client account in EPIC (Locate screen → search by Business/Client name or Phone number).</li>
+          <li>Confirm correct account is selected.</li>
+          <li>Obtain <strong>one additional Caller Identifier</strong> from Account Details or Contacts (beyond the business name already collected):
+            <ul>
+              <li>Name of the Caller</li>
+              <li>Business Address</li>
+              <li>Business Phone Number</li>
+              <li>Policy Number</li>
+            </ul>
+          </li>
+          <li>Verify the provided identifier matches EPIC records.</li>
+        </ol>
+      </div>
+
+      <h3>Authentication Outcomes</h3>
+      <div class="success">
+        <strong>Successful</strong> → Proceed with appropriate servicing workflow for the request type.
+      </div>
+      <div class="danger">
+        <strong>Unsuccessful</strong> → Do <em>NOT</em> provide policy-specific information. Route based on reason:
+        <table>
+          <thead><tr><th>Reason for Call</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Payment</td><td>Warm transfer to Carrier</td></tr>
+            <tr><td>Reinstatement / Cancellation</td><td>Transfer to P&C Servicer 1 / AM</td></tr>
+            <tr><td>Certificate of Insurance / Auto ID Card</td><td>Collect info → send to Certificates_CL@acrisure.com or EPIC activity to CL Back-Office</td></tr>
+            <tr><td>Report a Claim</td><td>Complete FNOL → EPIC activity to *CCLP</td></tr>
+            <tr><td>New Business / Quote</td><td>Complete New Business Intake</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning">
+        <strong>Dissatisfied / Refuses Auth</strong> → Do not disclose information. Offer transfer to Account Manager / P&C Servicer 1.
+      </div>
+
+      <h3>Third-Party Callers</h3>
+      <ul>
+        <li>Request Policy Number + Line of Business.</li>
+        <li><strong>Successful</strong>: Limited actions only (COI / EPI / Policy Status). Route COI/EPI to Certificates email / Back-Office.</li>
+        <li><strong>Unsuccessful</strong>: Document request + contact info; escalate to Account Manager. No policy details released.</li>
+      </ul>
+
+      <figure class="screenshot">
+        <img src="kb-images/auth-4.png" alt="EPIC Account Details & Contacts for authentication identifiers" loading="lazy" />
+        <figcaption>EPIC – Account Details & Contacts (Caller Identifiers)</figcaption>
+      </figure>
+    </section>
+
+    <!-- SERVICING RESPONSIBILITY -->
+    <section id="servicing">
+      <h2>Determining Servicing Responsibility</h2>
+      <p class="section-desc">Confirm for <em>each</em> applicable policy. Split-servicing is possible.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Account Level</h3>
+        <ol class="process-steps">
+          <li>Open Client account → Account Details → <strong>Servicing</strong> tab.</li>
+          <li>Review <strong>Client Tier Segmentation</strong>:
+            <ul>
+              <li><span class="tag tag-signature">Signature</span> → Transfer / route to P&C Servicer 1 / AM (or follow Signature routing rules).</li>
+              <li><span class="tag tag-select">Select</span> → Continue to next step.</li>
+            </ul>
+          </li>
+          <li>Review <strong>P&C Servicer 2</strong> field.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Policy Level (always verify)</h3>
+        <ol class="process-steps">
+          <li>Click the specific policy/line → <strong>Servicing Contacts</strong>.</li>
+          <li>Review <strong>P&C Servicer 2</strong>:
+            <ul>
+              <li>Person’s name or blank → <strong>In-house</strong> (not Carrier Service Center). Continue normal workflow.</li>
+              <li>Shows “Carrier Service Center” / Service Center Carrier → <strong>Carrier-serviced</strong>. Proceed with warm transfer to Carrier.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="note">
+        <strong>Rule:</strong> If P&C Servicer 2 = Service Center Carrier → Transfer to Carrier.
+      </div>
+
+      <h3>Warm Transfer to Carrier (when applicable)</h3>
+      <ol class="process-steps">
+        <li>Provide Carrier phone number to client.</li>
+        <li>Advise caller they will be connected to the carrier.</li>
+        <li>Initiate warm transfer; remain on line until carrier rep answers.</li>
+        <li>Introduce caller + reason for call.</li>
+        <li>Provide policy number and relevant handoff info.</li>
+        <li>Confirm carrier can assist → disconnect.</li>
+        <li>Create & document <strong>GCAL</strong> activity.</li>
+      </ol>
+
+      <figure class="screenshot">
+        <img src="kb-images/auth-2.png" alt="EPIC Servicing tab and P&C Servicer 2" loading="lazy" />
+        <figcaption>EPIC – Account Details → Servicing tab (Client Tier & P&C Servicer 2)</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="kb-images/cancel-3.png" alt="EPIC LOB Servicing Contacts" loading="lazy" />
+        <figcaption>EPIC – Policy level Servicing Contacts (P&C Servicer 2)</figcaption>
+      </figure>
+    </section>
+
+    <!-- CALL ROUTING -->
+    <section id="routing">
+      <h2>Signature Client Call Routing <span class="badge">COG → Acrisure</span></h2>
+      <p class="section-desc">Warm-transfer standards when calls need to go back to Acrisure for Signature clients.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">1. Initial Identification</h3>
+        <ul>
+          <li>Identify client/business segment (Signature / Select / Specialty).</li>
+          <li>Identify reason for call.</li>
+          <li>Identify Assigned Account Manager / Servicer when possible.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">2. First Transfer Attempt</h3>
+        <p>COG → Assigned Account Manager / Servicer (warm transfer).</p>
+        <ul>
+          <li><strong>Answered</strong> → Brief the AM on nature of call → complete transfer.</li>
+          <li><strong>No answer / Voicemail</strong> → Return to caller (do <em>not</em> leave them in voicemail automatically).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">3. Give the Caller a Choice</h3>
+        <p>Ask: leave voicemail <em>or</em> try another team member?</p>
+        <ul>
+          <li>Voicemail chosen → Transfer to AM/Servicer voicemail.</li>
+          <li>Live person preferred → Escalate to local Admin / Reception Team (region-specific Urgent Signature queue).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">4. Admin-Assisted Handoff</h3>
+        <p>Warm transfer to regional Urgent Signature Client queue. Local admin:</p>
+        <ol class="process-steps">
+          <li>Identifies client’s servicing team.</li>
+          <li>Finds another appropriate available team member.</li>
+          <li>Confirms availability.</li>
+          <li>Warm transfers the caller.</li>
+        </ol>
+        <div class="warning">Do <strong>not</strong> simply give another extension and force the client to call again. Goal is a warm handoff.</div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">5. Backup Unavailable → Final Escalation</h3>
+        <ul>
+          <li>Backup unavailable → Manager of servicer / backup.</li>
+          <li>Manager unavailable → Offer to take a message / initiate callback process.</li>
+        </ul>
+        <p><strong>Capture at minimum:</strong> Caller name, Company/client name, Callback number, Account/policy (if known), Reason for call, Urgency, Preferred callback method/time.</p>
+      </div>
+
+      <h3>Select Clients (simpler path)</h3>
+      <p>Attempt Warm Transfer → No Answer → Offer Voicemail → If declines → Overflow Queue.</p>
+
+      <h3>Three Standing Rules</h3>
+      <div class="pills">
+        <span class="pill">No voicemail bouncing</span>
+        <span class="pill">One assisted escalation point (Local Admin)</span>
+        <span class="pill">No transfer loops – capture & callback</span>
+      </div>
+    </section>
+
+    <!-- QUICK TRANSFER RULES (from user notes) -->
+    <section id="transfer-rules">
+      <h2>Quick Transfer Rules <span class="badge">Notes</span></h2>
+      <p class="section-desc">Fast reference for where to route common request types.</p>
+
+      <table>
+        <thead>
+          <tr><th>Request / Situation</th><th>Route To</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag tag-signature">Signature</span> account (any)</td><td>Account Manager (AM) / P&C Servicer 1</td></tr>
+          <tr><td>Cancellation notice</td><td>Carrier (or depends on policy)</td></tr>
+          <tr><td>Payment plan</td><td>Carrier</td></tr>
+          <tr><td>Notice of Cancellation</td><td>Depends on policy (check servicing)</td></tr>
+          <tr><td>Reinstatement</td><td>AM (final decision is Carrier’s)</td></tr>
+          <tr><td>Renewal</td><td>AM</td></tr>
+          <tr><td>Payment complaint</td><td>AM</td></tr>
+          <tr><td>P&C Servicer 2 = Service Center Carrier</td><td>Carrier</td></tr>
+          <tr><td>Demand letter</td><td>AM</td></tr>
+          <tr><td>Loss run</td><td>AM</td></tr>
+          <tr><td>Cancelled policy</td><td>AM</td></tr>
+          <tr><td>Result / Audit / Inquiry</td><td>AM</td></tr>
+          <tr><td>Certificate request</td><td>Certificates_CL@acrisure.com</td></tr>
+          <tr><td>Policy status = In-Process or Cancelled</td><td>Create <strong>CBIQ</strong> (Urgent) → assign to AM</td></tr>
+          <tr><td>Non-payment cancellation</td><td>Transfer to AM</td></tr>
+          <tr><td>Wants to pay (on cancel/non-pay)</td><td>Transfer to Carrier</td></tr>
+          <tr><td><span class="tag tag-select">Select</span> claim</td><td>No FNOL needed → Transfer to Carrier</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CANCELLATIONS -->
+    <section id="cancellations">
+      <h2>Cancellations (Insured-Driven & Carrier-Driven)</h2>
+      <p class="section-desc">After authentication and servicing determination.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Identify Cancellation Type</h3>
+        <ul>
+          <li><span class="tag tag-insured">Insured-Driven</span> – Requested by the insured (business closed/sold, coverage replaced, no longer needed, asset sold, etc.).</li>
+          <li><span class="tag tag-carrier">Carrier-Driven</span> – Initiated by carrier (non-payment, non-compliance, underwriting/inspection/audit requirements not met).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Key Questions to Capture</h3>
+        <ul>
+          <li><strong>Reason</strong> for the cancellation</li>
+          <li><strong>Effective date</strong> of the cancellation (if known or requested)</li>
+        </ul>
+        <div class="warning" style="margin-top:0.75rem">
+          <strong>Non-payment</strong> → Transfer to AM<br>
+          <strong>Caller wants to pay</strong> → Transfer to Carrier
+        </div>
+      </div>
+
+      <h3>EPIC Activity Documentation</h3>
+      <ol class="process-steps">
+        <li>Navigate to Activities → Add new activity.</li>
+        <li>Select appropriate Cancellation activity code (see table below).</li>
+        <li>Change Association to the related policy.</li>
+        <li>Change Owner to P&C Servicer 1 / AM.</li>
+        <li>Add note covering: Who called, Reason, Effective date (if known), Actions taken by GPA, any other relevant details.</li>
+        <li>Save Activity.</li>
+      </ol>
+
+      <table>
+        <thead>
+          <tr><th>Activity Code</th><th>Type</th><th>Use When</th><th>Workgroup</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CCN1</strong></td>
+            <td><span class="tag tag-carrier">Carrier-Driven</span></td>
+            <td>Notice of cancellation for non-compliance</td>
+            <td>*CNOC – CL – CZ Notice of Cancellation</td>
+          </tr>
+          <tr>
+            <td><strong>CCN2</strong></td>
+            <td><span class="tag tag-carrier">Carrier-Driven</span></td>
+            <td>Notice of Cancellation for Non-Payment</td>
+            <td>*CNOC – CL – CZ Notice of Cancellation</td>
+          </tr>
+          <tr>
+            <td><strong>CCN3</strong></td>
+            <td><span class="tag tag-insured">Insured-Driven</span></td>
+            <td>Client Request for Cancellation</td>
+            <td>*CCCR – CL – CZ Client Cancel</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure class="screenshot">
+        <img src="kb-images/cancel-6.png" alt="EPIC Add Cancellation Activity" loading="lazy" />
+        <figcaption>EPIC – Adding a Cancellation activity</figcaption>
+      </figure>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="payments">
+      <h2>Payments & Reinstatement</h2>
+      <p class="section-desc">Never transfer a payment call to the carrier before confirming Direct Bill vs Agency Bill and policy status.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Initial Routing by Request Type</h3>
+        <ul>
+          <li>Next due date / Make a payment / Copy of invoice / Pending cancellation notice → Locate & validate client + authenticate first.</li>
+          <li>Cancellation / Lapsed notice → Advise Account Manager can request reinstatement → Create EPIC activity → assign to P&C Servicer 1 / AM.</li>
+          <li>Policy reinstatement request → Advise reinstatement is a Carrier decision → Create activity → assign to AM.</li>
+        </ul>
+      </div>
+
+      <div class="danger">
+        <strong>Policy Status Rule:</strong> If Stage shows <em>In-Process</em> or <em>Cancelled</em> → Do NOT continue normal payment flow. Create <strong>CBIQ</strong> activity, mark <strong>Urgent</strong>, assign to AM.
+      </div>
+
+      <h3>Client Segment Check</h3>
+      <ul>
+        <li><span class="tag tag-signature">Signature</span> → STOP and route to P&C Servicer 1 / AM.</li>
+        <li><span class="tag tag-select">Select</span> → Continue to Identify & Verify Policies.</li>
+      </ul>
+
+      <h3>Policy Status & Bill Type Check</h3>
+      <ol class="process-steps">
+        <li>Navigate to Policies in EPIC → locate the policy.</li>
+        <li>Confirm Stage:
+          <ul>
+            <li>Issued or Submitted → continue.</li>
+            <li>Cancelled or In-Process → Create <strong>CBIQ</strong> (Urgent) → assign to AM.</li>
+          </ul>
+        </li>
+        <li>Confirm Bill Type:
+          <ul>
+            <li><strong>Direct Bill</strong> → Carrier Portal Access / warm transfer to Carrier for payment.</li>
+            <li><strong>Agency Bill</strong> → Agency Bill / Finance path (ePay or finance portal).</li>
+            <li>Cannot confirm → Route to AM.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <details>
+        <summary>Direct Bill – Carrier Portal Path</summary>
+        <div class="detail-body">
+          <ol class="process-steps">
+            <li>Access LastPass → Shared-Global Service Team CL 1 or CL 2 vault → launch carrier site.</li>
+            <li>Sign in + MFA (Outlook/Teams).</li>
+            <li>Navigate to billing section → determine payment/policy status.</li>
+            <li>Actions by request:
+              <ul>
+                <li>Make payment / Next due date / Pending cancel → Warm transfer to Carrier for payment.</li>
+                <li>Copy of invoice → Save from portal & email to caller.</li>
+                <li>Past due → Advise immediate payment; warm transfer to Carrier.</li>
+                <li>Cancellation notice / Audit questions → Route to AM.</li>
+              </ul>
+            </li>
+            <li>Document CBIQ activity.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>Agency Bill (Non-Financed)</summary>
+        <div class="detail-body">
+          <ul>
+            <li>Payment requested → Send approved Acrisure ePay link.</li>
+            <li>Invoice questions → Transfer to AM.</li>
+            <li>Policy cancelled → Do not send payment link; transfer to AM.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Agency Bill – Financed (IPFS / FIF)</summary>
+        <div class="detail-body">
+          <ol class="process-steps">
+            <li>Highlight financed policy → Premium Finance Agreement (PFA) → Attachment.</li>
+            <li>Determine IPFS or FIF from signed PFA.</li>
+            <li>Advise caller of finance portal link (to be emailed):
+              <ul>
+                <li>IPFS: https://app.ipfs.com/Core/MakeAPayment</li>
+                <li>FIF: https://www.firstinsurancefunding.com/for-insureds.html</li>
+              </ul>
+            </li>
+            <li>Payment questions → Transfer to AM.</li>
+            <li>Document activity.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3>EPIC Activity for Billing</h3>
+      <p>Use <strong>CBIQ: CL-Billing Inquiry</strong> (payments, balances, due dates). Associate to policy. Note: Who called, Reason, What GPA did. Escalate to AM (urgent + change owner) when needed.</p>
+
+      <figure class="screenshot">
+        <img src="kb-images/payment-4.png" alt="EPIC Policy status and bill type" loading="lazy" />
+        <figcaption>EPIC – Policies view (Stage & Bill Type)</figcaption>
+      </figure>
+    </section>
+
+    <!-- CLAIMS -->
+    <section id="claims">
+      <h2>Claims / First Notice of Loss (FNOL)</h2>
+      <p class="section-desc">Capture facts only. Do not determine coverage, assign fault, interpret policy, or promise outcomes.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">FNOL – 5W2H Framework</h3>
+        <p>Use this structure when gathering claim details:</p>
+        <ul>
+          <li><strong>What</strong> happened (caller’s words)</li>
+          <li><strong>Where</strong></li>
+          <li><strong>When</strong> (date/time)</li>
+          <li><strong>Who</strong> involved (parties, vehicles, witnesses)</li>
+          <li><strong>Why</strong> calling / what they need</li>
+          <li><strong>How</strong> it happened (objective description)</li>
+          <li><strong>How much</strong> damage / injuries (yes/no + treatment if any)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;border:none">Initial Intake</h3>
+        <ol class="process-steps">
+          <li>Complete the Commercial Lines FNOL intake form (Insured & Caller info, LOB, Loss details, Line-specific fields) using 5W2H.</li>
+          <li>Create <strong>CCRF</strong> (CL-Claim / FNOL) activity.</li>
+          <li>Attach completed FNOL to the activity.</li>
+          <li>Assign:
+            <ul>
+              <li>Standard → *CCLP workgroup.</li>
+              <li>Workers Compensation or Professional / Management Liability → P&C Servicer 1 / AM.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <h3>Responsibility by Segment & Servicing</h3>
+      <ul>
+        <li><span class="tag tag-select">Select</span> → <strong>No FNOL needed</strong> → Transfer call to Carrier for claim submission/processing.</li>
+        <li><span class="tag tag-signature">Signature</span> → Route to P&C Claims or P&C Servicer 1 / AM.</li>
+        <li>Carrier Service Center policies → Forward via email (or warm transfer) to Carrier. Subject: Insured Name + Policy Number. Copy Insured. Attach FNOL if completed. Document CCRF activity and assign to *CCLP for monitoring.</li>
+      </ul>
+
+      <div class="note">
+        Claim-related email: <strong>ClaimInformation_CL@Acrisure.com</strong>
+      </div>
+
+      <h3>Automatic Escalation Triggers</h3>
+      <div class="danger">
+        Escalate completed FNOL to P&C Claims / AM when:
+        <ul>
+          <li>Estimated loss ≥ $100,000</li>
+          <li>Litigation / lawsuit notification or Fatality</li>
+          <li>Workers Compensation or Professional/Management Liability</li>
+        </ul>
+      </div>
+
+      <h3>Activity Codes for Claims</h3>
+      <ul>
+        <li><strong>GCAL</strong> – GPA collects claim info, completes FNOL, submits to carrier/claims team.</li>
+        <li><strong>CCRF</strong> – FNOL / Claim inquiry. Documentation + routing. Assign to *CCLP, mark Urgent when needed.</li>
+      </ul>
+
+      <figure class="screenshot">
+        <img src="kb-images/claims-1.png" alt="FNOL form overview" loading="lazy" />
+        <figcaption>Commercial Lines FNOL – First Notice of Loss form structure</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="kb-images/claims-8.png" alt="EPIC CCRF activity creation" loading="lazy" />
+        <figcaption>EPIC – Creating CCRF Claim activity (assign to *CCLP, Urgent)</figcaption>
+      </figure>
+    </section>
+
+    <!-- ACTIVITY CODES -->
+    <section id="activity-codes">
+      <h2>EPIC Activity Codes Quick Reference</h2>
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Description</th><th>Typical Use</th><th>Owner / Workgroup</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GCAL</strong></td>
+            <td>General Inquiry Call</td>
+            <td>General service, carrier transfers, documentation of interaction</td>
+            <td>Appropriate servicing resource</td>
+          </tr>
+          <tr>
+            <td><strong>CBIQ</strong></td>
+            <td>CL-Billing Inquiry</td>
+            <td>Payments, balances, due dates, invoice, pending cancel billing questions</td>
+            <td>GPA or escalate to AM (Urgent if policy cancelled/in-process)</td>
+          </tr>
+          <tr>
+            <td><strong>CCRF</strong></td>
+            <td>FNOL / Claim Inquiry</td>
+            <td>Claim intake, FNOL routing, monitoring</td>
+            <td>*CCLP (or AM for WC/Prof)</td>
+          </tr>
+          <tr>
+            <td><strong>CCN1</strong></td>
+            <td>Notice of Cancellation – Non-Compliance</td>
+            <td>Carrier-driven cancel for non-compliance</td>
+            <td>*CNOC</td>
+          </tr>
+          <tr>
+            <td><strong>CCN2</strong></td>
+            <td>Notice of Cancellation – Non-Payment</td>
+            <td>Carrier-driven cancel for non-payment</td>
+            <td>*CNOC</td>
+          </tr>
+          <tr>
+            <td><strong>CCN3</strong></td>
+            <td>Client Request for Cancellation</td>
+            <td>Insured-driven cancellation request</td>
+            <td>*CCCR / AM</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EMAILS -->
+    <section id="emails">
+      <h2>Key Email Addresses</h2>
+      <table>
+        <thead>
+          <tr><th>Purpose</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Claims / Claim Information</td><td><strong>ClaimInformation_CL@Acrisure.com</strong></td></tr>
+          <tr><td>Certificate of Insurance requests</td><td><strong>Certificates_CL@acrisure.com</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- REGIONAL QUEUES -->
+    <section id="regional-queues">
+      <h2>Urgent Signature Client Call Routing Guide</h2>
+      <p class="section-desc">Initial and overflow queue numbers by region. Use when escalating to local Admin/Reception for Signature clients.</p>
+
+      <figure class="screenshot">
+        <img src="kb-images/routing-guide.png" alt="Urgent Signature Client Call Routing Guide table" loading="lazy" />
+        <figcaption>Regional Urgent Signature queues, overflow numbers, and voicemail/email contacts</figcaption>
+      </figure>
+
+      <h3>Territory Coverage Model</h3>
+      <figure class="screenshot">
+        <img src="kb-images/territory-map.png" alt="NAR Sr. Territory Manager Coverage Map" loading="lazy" />
+        <figcaption>NAR Sr. Territory Manager Coverage – Five territories supporting offices & employees</figcaption>
+      </figure>
+
+      <div class="note">
+        When routing: determine the state of the policy → map to the correct regional Urgent Signature queue (East / Midwest / West / South / Central).
+      </div>
+    </section>
+
+    <!-- SPECIAL SCRIPTS -->
+    <section id="scripts">
+      <h2>Special Scripts <span class="badge">When Email/NOC Not Visible</span></h2>
+      <p class="section-desc">Use these when the caller references an email or cancellation notice that is not visible in your system.</p>
+
+      <div class="script-box">
+        <strong>CX Email received by client but not visible to us (arrange callback)</strong>
+        “Thank you for bringing this to our attention. I understand that you received an email regarding your policy. However, I'm currently unable to locate the same correspondence on our end. To make sure this is properly reviewed and addressed, I'd like to connect you with your assigned Account Manager, who can further investigate and assist you with this concern.”
+      </div>
+
+      <div class="script-box">
+        <strong>Notice of Cancellation (NOC) received by client but not visible to us</strong>
+        “I understand that you received an email notification regarding the cancellation of your policy. However, I'm currently unable to locate the cancellation notice or corresponding documentation in our system. Since this requires further review, I'll connect you with your Account Manager, who can look into the notice and help clarify the details. Please allow me to reach out to them first so I can provide the necessary information and make the transition smoother for you.”
+      </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section id="compliance">
+      <h2>Compliance Rules</h2>
+      <div class="card">
+        <h3 style="margin-top:0;border:none;color:var(--success)">Always</h3>
+        <ul>
+          <li>Verify caller authentication before disclosing confidential client or policy information.</li>
+          <li>Follow established authentication and information security procedures.</li>
+          <li>Provide factual, verified information only.</li>
+          <li>Confirm servicing responsibility at the policy level.</li>
+          <li>Follow the applicable service-specific SOP.</li>
+          <li>Document all client interactions and actions in Applied Epic.</li>
+          <li>Ensure requests requiring additional expertise are assigned to the appropriate team.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;border:none;color:var(--danger)">Never</h3>
+        <ul>
+          <li>Disclose confidential account or policy information to unauthorized individuals.</li>
+          <li>Interpret policy language or make coverage determinations.</li>
+          <li>Recommend coverage changes or provide insurance advice.</li>
+          <li>Guarantee coverage, claim outcomes, audit results, or reinstatement.</li>
+          <li>Make commitments on behalf of carriers or licensed professionals.</li>
+          <li>Process requests outside established authority or servicing responsibilities.</li>
+          <li>Leave unresolved requests without appropriate documentation and follow-up assignment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      CL Voice Knowledge Base · Process & Rules only · Acrisure × Cognizant · For internal training & reference
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Enlarged screenshot" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
